@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTracker — Premium Task & Goal Dashboard</title>
+    <meta name="description" content="A beautiful glassmorphic webapp to set tasks with day schedules, earn points, track analytics, and master your weekly routine.">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Decorative Glowing Background Shapes -->
+    <div class="glow-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h2>AuraTracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="tasks">
+                    <i data-lucide="list-todo"></i>
+                    <span>Tasks</span>
+                </button>
+                <button class="nav-btn" data-tab="analytics">
+                    <i data-lucide="trending-up"></i>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="streak-badge">
+                    <i data-lucide="star" class="streak-icon" style="color: var(--warning)"></i>
+                    <div>
+                        <span class="streak-count" id="sidebar-streak-val">0</span>
+                        <span class="streak-lbl">Total Points</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i data-lucide="log-out"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <!-- Mobile menu toggle -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="welcome-section">
+                    <h1 id="welcome-title">Elevate Your Day</h1>
+                    <p class="current-date-lbl" id="header-date">Monday, July 6</p>
+                </div>
+                <div class="user-badge-header">
+                    <div class="user-avatar"><i data-lucide="user"></i></div>
+                    <span class="user-name-header" id="header-username">Loading...</span>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Viewports -->
+            <div class="viewport">
+
+                <!-- Tab: Dashboard -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div class="dashboard-grid">
+                        <!-- Left Block -->
+                        <div class="grid-col-8">
+                            <div class="glass-card welcome-card">
+                                <div class="welcome-card-content">
+                                    <h3>Task Progress &amp; Mastery</h3>
+                                    <p>Set tasks for specific days, earn points, and track your weekly performance in one gorgeous dashboard.</p>
+                                    <div class="dashboard-stats-row">
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-total-pts-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Points Earned</span>
+                                        </div>
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-completed-tasks-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Completed</span>
+                                        </div>
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-pending-tasks-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Pending</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="progress-ring-container">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                        <circle class="progress-ring__circle" id="dash-progress-ring" stroke="url(#indigoGrad)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                        <defs>
+                                            <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6366f1" />
+                                                <stop offset="100%" stop-color="#a855f7" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="progress-ring-text">
+                                        <span id="dash-progress-pct">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Task metrics summary cards -->
+                            <div class="metric-row">
+                                <div class="glass-card metric-box sleep">
+                                    <div class="metric-icon"><i data-lucide="star"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Points Earned</span>
+                                        <h3 id="dash-points-val">0</h3>
+                                        <span class="metric-subtext">Level Up Goal: 500 pts</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card metric-box screen">
+                                    <div class="metric-icon"><i data-lucide="clipboard-list"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Completed Tasks</span>
+                                        <h3 id="dash-completed-val">0</h3>
+                                        <span class="metric-subtext">Total objectives solved</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card metric-box study">
+                                    <div class="metric-icon"><i data-lucide="percent"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Completion Ratio</span>
+                                        <h3 id="dash-ratio-val">0%</h3>
+                                        <span class="metric-subtext">Keep it above 80%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block -->
+                        <div class="grid-col-4">
+                            <div class="glass-card rank-panel">
+                                <div class="rank-header">
+                                    <span class="rank-label">Physique Rank</span>
+                                    <span class="rank-tier-badge" id="rank-tier-name">Beginner</span>
+                                </div>
+                                <div class="rank-image-wrap">
+                                    <img id="rank-image" src="/static/img/ranks/rank1.png" alt="Rank physique" class="rank-img">
+                                    <div class="rank-glow" id="rank-glow"></div>
+                                </div>
+                                <div class="rank-points-row">
+                                    <span class="rank-pts-label">Total XP</span>
+                                    <h2 class="rank-pts-val" id="dash-points-big-val">0</h2>
+                                </div>
+                                <div class="rank-progress-bar-wrap">
+                                    <div class="rank-progress-bar" id="rank-progress-bar" style="width:0%"></div>
+                                </div>
+                                <p class="rank-next-label" id="rank-next-label">100 pts to next rank</p>
+                            </div>
+
+                            <div class="glass-card next-events-panel">
+                                <h3>Today's Tasks</h3>
+                                <div class="events-list" id="dash-today-tasks">
+                                    <div class="no-events">No tasks scheduled for today.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Tasks -->
+                <section id="tab-tasks" class="tab-pane">
+                    <div class="tasks-layout">
+                        <!-- Points Scoreboard -->
+                        <div class="tasks-scoreboard glass-card">
+                            <div class="scoreboard-left">
+                                <div class="score-icon"><i data-lucide="star"></i></div>
+                                <div class="score-info">
+                                    <span class="score-label">Total Points Earned</span>
+                                    <h2 class="score-value" id="tasks-total-points">0 pts</h2>
+                                </div>
+                            </div>
+                            <div class="scoreboard-right">
+                                <div class="score-mini">
+                                    <span class="score-mini-val" id="tasks-completed-count">0</span>
+                                    <span class="score-mini-lbl">Completed</span>
+                                </div>
+                                <div class="score-mini">
+                                    <span class="score-mini-val" id="tasks-total-count">0</span>
+                                    <span class="score-mini-lbl">Total Tasks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add New Task Form -->
+                        <div class="glass-card add-task-card">
+                            <h3><i data-lucide="plus-circle" class="inline-icon"></i> Add New Task</h3>
+                            <form id="add-task-form" class="add-task-form">
+                                <div class="task-form-row">
+                                    <div class="form-group task-title-group">
+                                        <label for="task-title">Task Name</label>
+                                        <input type="text" id="task-title" placeholder="e.g. Morning Run, Study Chapter 3, Meal Prep" required>
+                                    </div>
+                                    <div class="form-group task-points-group">
+                                        <label for="task-points">Points</label>
+                                        <input type="number" id="task-points" min="1" max="500" value="10" placeholder="10">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-description">Description (optional)</label>
+                                    <input type="text" id="task-description" placeholder="Any notes about this task...">
+                                </div>
+
+                                <!-- Day Selector -->
+                                <div class="form-group">
+                                    <label>Active Days <span style="color: var(--text-secondary); font-weight:400; font-size:12px;">(which days should this task appear?)</span></label>
+                                    <div class="day-selector-pills" id="task-day-selector">
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Monday" checked>
+                                            <span>Mon</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Tuesday" checked>
+                                            <span>Tue</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Wednesday" checked>
+                                            <span>Wed</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Thursday" checked>
+                                            <span>Thu</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Friday" checked>
+                                            <span>Fri</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Saturday" checked>
+                                            <span>Sat</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Sunday" checked>
+                                            <span>Sun</span>
+                                        </label>
+                                    </div>
+                                    <div class="day-selector-shortcuts">
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-all">All Week</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-weekdays">Weekdays</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-weekend">Weekend</button>
+                                        <button type="button" class="btn-shortcut btn-shortcut-rest" id="task-shortcut-sunday-rest">☕ Sunday Rest</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-clear">Clear</button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" id="add-task-btn">
+                                    <i data-lucide="plus"></i> Create Task
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Task List -->
+                        <div class="glass-card task-list-card">
+                            <div class="card-header-flex">
+                                <h3>Your Tasks</h3>
+                                <div class="task-filter-tabs">
+                                    <button class="filter-btn active" data-filter="all">All</button>
+                                    <button class="filter-btn" data-filter="today">Today</button>
+                                    <button class="filter-btn" data-filter="pending">Pending</button>
+                                    <button class="filter-btn" data-filter="completed">Completed</button>
+                                </div>
+                            </div>
+                            <div id="task-list-container" class="task-list-container">
+                                <div class="no-tasks">No tasks yet. Add your first task above!</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Analytics -->
+                <section id="tab-analytics" class="tab-pane">
+                    <div class="analytics-layout">
+                        <!-- Row 1: Key Performance Indicators -->
+                        <div class="metric-row">
+                            <div class="glass-card kpi-card">
+                                <h4>Total Points Accumulated</h4>
+                                <h2 id="kpi-total-points">0 pts</h2>
+                                <p class="font-secondary">All-time completions</p>
+                            </div>
+                            <div class="glass-card kpi-card">
+                                <h4>Task Completion Rate</h4>
+                                <h2 id="kpi-completion-rate">0%</h2>
+                                <p class="font-secondary">Ratio of finished tasks</p>
+                            </div>
+                            <div class="glass-card kpi-card">
+                                <h4>Tasks Remaining</h4>
+                                <h2 id="kpi-remaining-tasks">0</h2>
+                                <p class="font-secondary">Awaiting action</p>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Charts -->
+                        <div class="charts-grid">
+                            <div class="glass-card chart-container">
+                                <h3>Points Progression (Last 7 Days)</h3>
+                                <p class="font-secondary subtitle">Daily XP points gained by finishing tasks</p>
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="pointsTrendChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="glass-card chart-container">
+                                <h3>Task Value Contribution</h3>
+                                <p class="font-secondary subtitle">Points breakdown by task priority level</p>
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="pointsDistributionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Completed Tasks -->
+                        <div class="glass-card" style="margin-top: 24px;">
+                            <h3>Top Completed Achievements</h3>
+                            <p class="font-secondary subtitle">Highest rewarded tasks you've checked off</p>
+                            <div id="top-tasks-list" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+                                <div class="no-tasks">No completed tasks yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Bottom Mobile Nav Bar -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <button class="mob-nav-btn active" data-tab="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Home</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="tasks">
+            <i data-lucide="list-todo"></i>
+            <span>Tasks</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="analytics">
+            <i data-lucide="trending-up"></i>
+            <span>Analytics</span>
+        </button>
+        <button class="mob-nav-btn mob-logout" id="mob-logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+        </button>
+    </nav>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- main javascript -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
+

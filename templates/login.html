@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisciplineX ⭐ — Enter the Arena</title>
+    <meta name="description" content="Sign in to DisciplineX ⭐ and begin your legendary physique journey.">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #3b82f6; --primary-dark: #1e40af;
+            --purple: #60a5fa; --indigo: #2563eb; --cyan: #93c5fd;
+            --dark: #050508;   --border: rgba(255,255,255,0.09);
+            --text: #f1f5f9;   --muted: #64748b;
+        }
+        html, body { height: 100%; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--dark); color: var(--text); overflow: hidden; }
+
+        /* ── Top loader ── */
+        .top-loader { position:fixed; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--purple),var(--gold),var(--cyan)); animation:loaderSlide 2.5s ease-in-out infinite; z-index:9999; }
+        @keyframes loaderSlide { 0%{transform:scaleX(0);transform-origin:left} 50%{transform:scaleX(1);transform-origin:left} 50.01%{transform:scaleX(1);transform-origin:right} 100%{transform:scaleX(0);transform-origin:right} }
+
+        /* ── DESKTOP: side-by-side ── */
+        .login-page { display:flex; height:100vh; width:100vw; overflow:hidden; }
+
+        /* ── LEFT: Legend Stage ── */
+        .legend-stage {
+            position:relative; flex:1; overflow:hidden; background:#000;
+            min-height:300px;
+        }
+        .legend-slide { position:absolute; inset:0; opacity:0; transition:opacity 0.8s ease; background-size:cover; background-position:center top; }
+        .legend-slide.active { opacity:1; }
+        .legend-slide::after { content:''; position:absolute; inset:0; background:linear-gradient(to right,rgba(5,5,8,0) 0%,rgba(5,5,8,0.5) 65%,rgba(5,5,8,1) 100%); }
+        .legend-slide.s0 { background-image:url('/static/images/hero0.png'); }
+        .legend-slide.s0::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,transparent 70%); z-index:1; }
+        .legend-slide.s1 { background-image:url('/static/images/hero1.png'); }
+        .legend-slide.s1::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,transparent 70%); z-index:1; }
+        .legend-slide.s2 { background-image:url('/static/images/hero2.png'); }
+        .legend-slide.s2::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,transparent 70%); z-index:1; }
+        .legend-slide.s3 { background-image:url('/static/images/hero3.png'); }
+        .legend-slide.s3::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,transparent 70%); z-index:1; }
+        .legend-slide.s4 { background-image:url('/static/images/hero4.png'); }
+        .legend-slide.s4::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.6) 0%,transparent 70%); z-index:1; }
+
+        /* Overlay effects */
+        .scanline  { position:absolute; inset:0; z-index:3; pointer-events:none; background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px); opacity:0.5; }
+        .vignette  { position:absolute; inset:0; z-index:4; pointer-events:none; background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.6) 100%); }
+        .particles { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+        .particle  { position:absolute; border-radius:50%; opacity:0; animation:floatUp var(--dur,6s) var(--delay,0s) infinite ease-in; }
+        @keyframes floatUp { 0%{transform:translateY(110vh) scale(0);opacity:0} 10%{opacity:.8} 90%{opacity:.4} 100%{transform:translateY(-10vh) scale(1.5);opacity:0} }
+
+        /* Stage logo */
+        .stage-logo { position:absolute; top:24px; left:24px; z-index:6; display:flex; align-items:center; gap:10px; }
+        .stage-logo-icon { width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--purple),var(--indigo)); display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 0 20px rgba(124,58,237,.5); animation:logoPulse 3s ease-in-out infinite; }
+        @keyframes logoPulse { 0%,100%{box-shadow:0 0 20px rgba(124,58,237,.5)} 50%{box-shadow:0 0 35px rgba(124,58,237,.9)} }
+        .stage-logo-text { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:3px; background:linear-gradient(135deg,#f59e0b,#fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+        /* Quote */
+        .legend-quote-overlay { position:absolute; bottom:50px; left:24px; right:24px; z-index:10; }
+        .legend-name  { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px, 6vw, 75px); color:#fff; letter-spacing:2px; line-height:1; margin-bottom:8px; opacity:0; transform:translateY(20px); text-shadow: 2px 2px 4px #000, 0 0 20px rgba(0,0,0,0.8); }
+        .legend-quote { font-size:16px; font-weight:500; font-style:italic; color:rgba(255,255,255,.9); line-height:1.55; max-width:480px; opacity:0; transform:translateY(15px); text-shadow: 0px 4px 10px rgba(0,0,0,0.9); }
+        .legend-name.show, .legend-quote.show { animation:slideUpFade .8s ease forwards; }
+        .legend-quote.show { animation-delay:.15s; }
+        @keyframes slideUpFade { to{opacity:1;transform:translateY(0)} }
+
+        .slide-dots { position:absolute; bottom:18px; left:24px; z-index:6; display:flex; gap:8px; }
+        .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.3); cursor:pointer; transition:all .3s; }
+        .dot.active { width:26px; border-radius:4px; background:var(--gold); box-shadow:0 0 10px var(--gold); }
+
+        /* ── RIGHT: Auth Panel ── */
+        .auth-panel {
+            position:relative; width:100%; max-width:460px;
+            display:flex; flex-direction:column; justify-content:center;
+            padding:10px 30px; background:linear-gradient(135deg, #050508 0%, #081226 100%);
+            border-left:1px solid var(--border); z-index:10; overflow-y:auto; height:100%;
+        }
+        .auth-panel::before { content:''; position:absolute; left:-1px; top:20%; height:60%; width:1px; background:linear-gradient(to bottom,transparent,var(--primary),transparent); animation:borderGlow 3s ease-in-out infinite; }
+        @keyframes borderGlow { 0%,100%{opacity:.4} 50%{opacity:1} }
+        .auth-orb { position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; z-index:0; }
+        .auth-orb-1 { width:280px; height:280px; background:rgba(124,58,237,.12); top:-60px; right:-60px; animation:orbDrift 8s ease-in-out infinite alternate; }
+        .auth-orb-2 { width:180px; height:180px; background:rgba(245,158,11,.08); bottom:40px; left:-30px; animation:orbDrift 10s ease-in-out infinite alternate-reverse; }
+        @keyframes orbDrift { from{transform:translate(0,0)} to{transform:translate(20px,20px)} }
+        .auth-panel > * { position:relative; z-index:1; }
+
+        .motivation-stack-panel {
+            display: flex; flex-direction: column; align-items: center; gap: 0px;
+            margin-bottom: 20px; margin-top: 10px;
+        }
+        .m-word { font-family: 'Bebas Neue', sans-serif; font-size: 46px; color: #ef4444; letter-spacing: 4px; line-height: 0.9; text-shadow: 2px 2px 0 #991b1b, 4px 4px 20px rgba(220,38,38,0.8); transform: scaleY(1.1); margin-bottom: 2px; }
+
+        .auth-welcome { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:3px; line-height:1; background:linear-gradient(135deg,var(--gold2),#fff 70%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-top:-5px; }
+        .auth-sub { color:var(--muted); font-size:12px; margin-top:2px; }
+
+        .audio-btn {
+            position: absolute; top: 20px; right: 130px; z-index: 100;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--muted); padding: 6px 12px; border-radius: 8px;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .audio-btn:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+
+        .auth-tabs { display:flex; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:12px; padding:4px; gap:4px; margin-bottom: 8px; }
+        .auth-tab-btn { flex:1; padding:6px; border:none; border-radius:9px; background:transparent; color:var(--muted); font-weight:600; font-size:13px; cursor:pointer; transition:all .25s; font-family:'Plus Jakarta Sans',sans-serif; }
+        .auth-tab-btn.active { background:linear-gradient(135deg,var(--purple),var(--indigo)); color:#fff; box-shadow:0 4px 16px rgba(124,58,237,.35); }
+
+        .auth-form { display:none; flex-direction:column; gap:8px; }
+        .auth-form.active { display:flex; }
+        .auth-form label { display:block; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+        .auth-form input { width:100%; background:rgba(255,255,255,.05); border:1.5px solid var(--border); border-radius:10px; padding:8px 12px; color:var(--text); font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; transition:all .25s; outline:none; }
+        .auth-form input::placeholder { color:rgba(255,255,255,.2); }
+        .auth-form input:focus { border-color:var(--primary); background:rgba(59,130,246,.07); box-shadow:0 0 0 3px rgba(59,130,246,.15); }
+
+        .btn-submit { width:100%; padding:12px; border:none; border-radius:10px; background:linear-gradient(135deg,var(--purple),var(--indigo)); color:#fff; font-size:14px; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; cursor:pointer; transition:all .3s; position:relative; overflow:hidden; }
+        .btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(124,58,237,.5); }
+        .btn-submit::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent); animation:shimmer 3s infinite; }
+        @keyframes shimmer { to{left:200%} }
+
+        .auth-message { padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; display:none; }
+        .auth-message.error  { background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.3); color:#f87171; display:block; }
+        .auth-message.success{ background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.3); color:#34d399; display:block; }
+
+        .auth-stats { display:flex; gap:12px; padding-top:18px; border-top:1px solid var(--border); }
+        .auth-stat { flex:1; text-align:center; }
+        .auth-stat-val { display:block; font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; background:linear-gradient(135deg,var(--gold),#fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .auth-stat-lbl { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+        @media (min-width: 992px) {
+            .desktop-hide { display: none !important; }
+        }
+
+        /* ════════════════════════════════════
+           MOBILE STYLES  ≤ 767px
+        ════════════════════════════════════ */
+        @media (max-width: 767px) {
+            .login-page {
+                flex-direction: column;
+                min-height: 100vh;
+                position: relative;
+            }
+
+            /* Legend stage becomes a FULL-SCREEN fixed background on mobile */
+            .legend-stage {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                flex: none;
+                height: 100vh;
+                width: 100vw;
+            }
+
+            /* Override the right-to-left fade so background shows through */
+            .legend-slide::after {
+                background: linear-gradient(to bottom,
+                    rgba(5,5,8,0.2) 0%,
+                    rgba(5,5,8,0.5) 50%,
+                    rgba(5,5,8,0.92) 100%
+                );
+            }
+
+            /* Auth panel floats on top, scrollable */
+            .auth-panel {
+                position: relative;
+                z-index: 10;
+                max-width: 100%;
+                width: 100%;
+                min-height: 100vh;
+                padding: 100px 20px 40px; /* top padding so logo is visible */
+                background: transparent;
+                border-left: none;
+                justify-content: flex-end;
+            }
+
+            /* Blur the auth card background on mobile for readability */
+            .auth-panel-inner {
+                background: rgba(5,5,8,0.82);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255,255,255,0.1);
+                border-radius: 24px;
+                padding: 28px 22px;
+            }
+
+            .auth-panel::before { display:none; }
+
+            /* Position logo top-left over background */
+            .stage-logo { top:20px; left:20px; z-index:20; }
+
+            /* Dots at bottom of screen above form */
+            .slide-dots { bottom:auto; top: auto; z-index:20; }
+
+            /* Quote overlay compact */
+            .legend-quote-overlay { bottom: auto; top: 72px; left:20px; right:20px; }
+            .legend-name  { font-size:60px; line-height:0.9; }
+            .legend-quote { font-size:13px; max-width:100%; display:none; } /* hide quote text on mobile, too cramped */
+            .motivation-stack { display:none !important; }
+
+            .auth-welcome { font-size:28px; }
+            .auth-orb { display:none; } /* orbs not needed, bg already has glow */
+
+            /* Particles still visible */
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-loader"></div>
+
+<div class="login-page">
+
+    <!-- ── LEGEND STAGE (background on mobile, side panel on desktop) ── -->
+    <div class="legend-stage" id="legendStage">
+        <div class="legend-slide s0 active" id="slide0"></div>
+        <div class="legend-slide s1" id="slide1"></div>
+        <div class="legend-slide s2" id="slide2"></div>
+        <div class="legend-slide s3" id="slide3"></div>
+        <div class="legend-slide s4" id="slide4"></div>
+        <div class="scanline"></div>
+        <div class="vignette"></div>
+
+        <div class="stage-logo">
+            <div class="stage-logo-icon">⚡</div>
+            <span class="stage-logo-text">DisciplineX ⭐</span>
+        </div>
+
+        <div class="legend-quote-overlay">
+            <div class="legend-name show" id="legendName">RONALDO</div>
+            <div class="legend-quote show" id="legendQuote">"Talent without working hard is nothing."</div>
+        </div>
+
+        <div class="slide-dots" id="slideDots" style="bottom:18px;left:24px;">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot"        onclick="goToSlide(1)"></div>
+            <div class="dot"        onclick="goToSlide(2)"></div>
+            <div class="dot"        onclick="goToSlide(3)"></div>
+            <div class="dot"        onclick="goToSlide(4)"></div>
+        </div>
+    </div>
+
+    <!-- ── AUTH PANEL ── -->
+    <div class="auth-panel">
+        <button id="audio-toggle-btn" class="audio-btn" onclick="toggleAudio()">🎵 Music On/Off</button>
+        <button onclick="toggleFullscreen()" style="position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 12px; color:var(--muted); cursor:pointer; font-size:12px; font-weight:600; z-index:100; transition:all 0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.2);" onmouseover="this.style.color='#fff'; this.style.borderColor='rgba(255,255,255,0.3)'" onmouseout="this.style.color='var(--muted)'; this.style.borderColor='rgba(255,255,255,0.1)'">⛶ Fullscreen</button>
+        
+        <div class="auth-orb auth-orb-1"></div>
+        <div class="auth-orb auth-orb-2"></div>
+
+        <!-- Mobile: everything inside a blurred inner card -->
+        <div class="auth-panel-inner">
+            <!-- Laptop/PC Experience Alert -->
+            <div class="alert alert-warning py-2 px-3 mb-3 text-center border-warning-subtle desktop-hide" style="background: rgba(245, 158, 11, 0.1); color: #fbbf24; border-radius: 12px; font-size: 12px; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.3);">
+                💻 Use laptop or PC for a better experience.
+            </div>
+
+            <div class="motivation-stack-panel">
+                <div class="m-word">WAKE.</div>
+                <div class="m-word">WORKOUT.</div>
+                <div class="m-word">PLAN.</div>
+                <div class="m-word">EAT.</div>
+                <div class="m-word">SLEEP.</div>
+                <div class="m-word">REPEAT.</div>
+            </div>
+
+            <div class="mb-2">
+                <div class="auth-welcome">ENTER THE ARENA</div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="mb-3">
+                {% for category, message in messages %}
+                <div class="auth-message {{ 'error' if category == 'error' else 'success' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="auth-tabs mb-3">
+                <button class="auth-tab-btn active" id="loginTabBtn"    onclick="switchTab('login')">Sign In</button>
+                <button class="auth-tab-btn"         id="registerTabBtn" onclick="switchTab('register')">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm" action="/api/auth/login" method="POST">
+                <div class="auth-message" id="loginMsg"></div>
+                <div>
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" placeholder="Enter your username" required autocomplete="username">
+                </div>
+                <div>
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-submit mt-1">⚡ Sign In &amp; Dominate</button>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" action="/api/auth/register" method="POST">
+                <div class="auth-message" id="registerMsg"></div>
+                <div>
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username" placeholder="Choose a username" required autocomplete="username">
+                </div>
+                <div>
+                    <label for="regEmail">Email <small style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(optional)</small></label>
+                    <input type="email" id="regEmail" name="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div>
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" placeholder="Min 6 characters" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-submit mt-1">🏆 Create Legend Account</button>
+            </form>
+
+            <div class="auth-stats mt-3">
+                <div class="auth-stat"><span class="auth-stat-val">5</span><span class="auth-stat-lbl">Rank Tiers</span></div>
+                <div class="auth-stat"><span class="auth-stat-val">∞</span><span class="auth-stat-lbl">Tasks</span></div>
+                <div class="auth-stat"><span class="auth-stat-val">XP</span><span class="auth-stat-lbl">Points</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const LEGENDS = [
+        { name:'RONALDO', quote:'"Talent without working hard is nothing."' },
+        { name:'ARNOLD', quote:'"The last three or four reps is what makes the muscle grow."' },
+        { name:'RONNIE COLEMAN', quote:'"Everybody wants to be a bodybuilder, but nobody wants to lift no heavy-ass weights."' },
+        { name:'HENRY CAVILL', quote:'"Superman is not just about strength, it’s about doing the right thing."' },
+        { name:'THE BATMAN', quote:'"It’s not who I am underneath, but what I do that defines me."' }
+    ];
+    let current=0, timer;
+    
+    function goToSlide(idx) {
+        document.querySelectorAll('.legend-slide').forEach((s,i) => s.classList.toggle('active', i===idx));
+        document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+        const n=document.getElementById('legendName'), q=document.getElementById('legendQuote');
+        n.classList.remove('show'); q.classList.remove('show');
+        void n.offsetWidth;
+        n.textContent=LEGENDS[idx].name; q.textContent=LEGENDS[idx].quote;
+        n.classList.add('show'); q.classList.add('show');
+        current=idx;
+    }
+    timer=setInterval(()=>goToSlide((current+1)%LEGENDS.length), 2000);
+    document.getElementById('legendStage').addEventListener('mouseenter', ()=>clearInterval(timer));
+    document.getElementById('legendStage').addEventListener('mouseleave', ()=>timer=setInterval(()=>goToSlide((current+1)%LEGENDS.length),2000));
+
+    function switchTab(tab) {
+        document.getElementById('loginTabBtn').classList.toggle('active',tab==='login');
+        document.getElementById('registerTabBtn').classList.toggle('active',tab==='register');
+        document.getElementById('loginForm').classList.toggle('active',tab==='login');
+        document.getElementById('registerForm').classList.toggle('active',tab==='register');
+    }
+    
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.log(err));
+        } else {
+            document.exitFullscreen();
+        }
+    }
+
+    function setupForm(fId,mId){
+        document.getElementById(fId).addEventListener('submit', async e=>{
+            e.preventDefault();
+            const form=e.target, msgEl=document.getElementById(mId);
+            msgEl.className='auth-message';
+            const btn=form.querySelector('.btn-submit'), orig=btn.textContent;
+            btn.textContent='Loading…'; btn.disabled=true;
+            const data={}; new FormData(form).forEach((v,k)=>data[k]=v);
+            try {
+                const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+                const json=await res.json();
+                if(res.ok){msgEl.textContent=json.message||'Success!';msgEl.classList.add('success');setTimeout(()=>window.location.href='/',700);}
+                else{msgEl.textContent=json.error||'Something went wrong.';msgEl.classList.add('error');btn.textContent=orig;btn.disabled=false;}
+            } catch{msgEl.textContent='Network error.';msgEl.classList.add('error');btn.textContent=orig;btn.disabled=false;}
+        });
+    }
+    setupForm('loginForm','loginMsg');
+    setupForm('registerForm','registerMsg');
+</script>
+
+<div id="yt-player-container" style="display:none;"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    var ytPlayer;
+    function onYouTubeIframeAPIReady() {
+        ytPlayer = new YT.Player('yt-player-container', {
+            height: '0',
+            width: '0',
+            videoId: 'SC2trsyz9AQ',
+            playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'SC2trsyz9AQ', 'controls': 0 },
+            events: {
+                'onReady': onPlayerReady
+            }
+        });
+    }
+    function onPlayerReady(event) {
+        event.target.setVolume(60);
+        event.target.playVideo();
+    }
+    function toggleAudio() {
+        if(!ytPlayer) return;
+        const btn = document.getElementById('audio-toggle-btn');
+        if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING || ytPlayer.isMuted()) {
+            ytPlayer.unMute();
+            ytPlayer.playVideo();
+            btn.innerHTML = '🔊 Mute';
+        } else {
+            ytPlayer.mute();
+            btn.innerHTML = '🔇 Unmute';
+        }
+    }
+</script>
+</body>
+</html>

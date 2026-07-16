@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisciplineX ⭐ — Premium Habit Dashboard</title>
+    <meta name="description" content="Track habits, earn XP, climb ranks, and master your daily routine with DisciplineX.">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Decorative Glowing Background Shapes -->
+    <div class="glow-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h2>DisciplineX ⭐</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="tasks">
+                    <i data-lucide="check-square"></i>
+                    <span>Tasks</span>
+                </button>
+                <button class="nav-btn" data-tab="spreadsheet">
+                    <i data-lucide="table"></i>
+                    <span>Spreadsheet</span>
+                </button>
+                <button class="nav-btn" data-tab="analysis">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Analysis</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="streak-badge">
+                    <i data-lucide="star" class="streak-icon" style="color: var(--warning)"></i>
+                    <div>
+                        <span class="streak-count" id="sidebar-streak-val">0</span>
+                        <span class="streak-lbl">Total Points</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i data-lucide="log-out"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <!-- Mobile menu toggle -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="welcome-section">
+                    <h1 id="welcome-title">Elevate Your Day</h1>
+                    <p class="current-date-lbl" id="header-date">Loading...</p>
+                </div>
+                <div class="user-badge-header">
+                    <div class="user-avatar"><i data-lucide="user"></i></div>
+                    <span class="user-name-header" id="header-username">Loading...</span>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Viewports -->
+            <div class="viewport">
+
+                <!-- ══ Tab: Dashboard ══ -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div class="dashboard-grid">
+                        <!-- Left Column -->
+                        <div class="grid-col-8">
+                            <!-- Welcome / Progress Card -->
+                            <div class="glass-card welcome-card">
+                                <div class="welcome-card-content">
+                                    <h3>Task Progress &amp; Mastery</h3>
+                                    <p>Complete habits daily, earn XP, and climb through the ranks. Every check mark counts.</p>
+                                    <div class="dashboard-stats-row">
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-total-pts-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Points Earned</span>
+                                        </div>
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-completed-tasks-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Completed</span>
+                                        </div>
+                                        <div class="stat-bubble">
+                                            <span class="stat-bubble-val" id="dash-pending-tasks-bubble">0</span>
+                                            <span class="stat-bubble-lbl">Pending</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="progress-ring-container">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                        <circle class="progress-ring__circle" id="dash-progress-ring" stroke="url(#indigoGrad)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                        <defs>
+                                            <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6366f1" />
+                                                <stop offset="100%" stop-color="#a855f7" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="progress-ring-text">
+                                        <span id="dash-progress-pct">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Metric Cards Row -->
+                            <div class="metric-row">
+                                <div class="glass-card metric-box sleep">
+                                    <div class="metric-icon"><i data-lucide="star"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Points Earned</span>
+                                        <h3 id="dash-points-val">0</h3>
+                                        <span class="metric-subtext">Level Up Goal: 500 pts</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card metric-box screen">
+                                    <div class="metric-icon"><i data-lucide="clipboard-list"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Completed Tasks</span>
+                                        <h3 id="dash-completed-val">0</h3>
+                                        <span class="metric-subtext">Total objectives solved</span>
+                                    </div>
+                                </div>
+                                <div class="glass-card metric-box study">
+                                    <div class="metric-icon"><i data-lucide="percent"></i></div>
+                                    <div class="metric-details">
+                                        <span class="metric-label">Completion Ratio</span>
+                                        <h3 id="dash-ratio-val">0%</h3>
+                                        <span class="metric-subtext">Keep it above 80%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Column — Spotify Widget -->
+                        <div class="grid-col-4">
+                            <div class="glass-card spotify-card" style="height: 100%; display: flex; flex-direction: column; border: 2.5px solid rgba(59, 130, 246, 0.5); box-shadow: 0 8px 32px 0 rgba(30, 100, 255, 0.18), 0 0 20px rgba(59, 130, 246, 0.35); padding: 16px;">
+                                <div id="spotify-widget-header" style="padding: 10px; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: space-between; color: white; font-size: 14px; user-select: none; border-radius: 10px; margin-bottom: 12px;">
+                                    <div style="display: flex; align-items: center; overflow: hidden;">
+                                        <select id="spotify-playlist-select" style="background: rgba(0,0,0,0.5); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 2px 5px; font-size: 12px; max-width: 170px; outline: none; margin-right: 6px; cursor: pointer;">
+                                        </select>
+                                        <button id="delete-spotify-btn" style="background: transparent; border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px;" title="Delete Playlist">
+                                            <i data-lucide="trash-2" style="width: 14px; height: 14px; color: #ef4444;"></i>
+                                        </button>
+                                    </div>
+                                    <button id="add-spotify-btn" style="background: transparent; border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px;" title="Add Playlist">
+                                        <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                                    </button>
+                                </div>
+                                <iframe id="spotify-iframe" style="display: block; border-radius: 12px; flex-grow: 1; min-height: 520px; width: 100%; border: none;" src="https://open.spotify.com/embed/playlist/3W6Wa2IwRnUCAyV8wMSjUy?utm_source=generator&theme=0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ Tab: Tasks ══ -->
+                <section id="tab-tasks" class="tab-pane">
+                    <div class="tasks-layout">
+                        <!-- Points Scoreboard -->
+                        <div class="tasks-scoreboard glass-card">
+                            <div class="scoreboard-left">
+                                <div class="score-icon"><i data-lucide="star"></i></div>
+                                <div class="score-info">
+                                    <span class="score-label">Total Points Earned</span>
+                                    <h2 class="score-value" id="tasks-total-points">0 pts</h2>
+                                </div>
+                            </div>
+                            <div class="scoreboard-right">
+                                <div class="score-mini">
+                                    <span class="score-mini-val" id="tasks-completed-count">0</span>
+                                    <span class="score-mini-lbl">Completed</span>
+                                </div>
+                                <div class="score-mini">
+                                    <span class="score-mini-val" id="tasks-total-count">0</span>
+                                    <span class="score-mini-lbl">Total Tasks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add New Task Form -->
+                        <div class="glass-card add-task-card">
+                            <h3><i data-lucide="plus-circle" class="inline-icon"></i> Add New Task</h3>
+                            <form id="add-task-form" class="add-task-form">
+                                <div class="task-form-row">
+                                    <div class="form-group task-title-group">
+                                        <label for="task-title">Task Name</label>
+                                        <input type="text" id="task-title" placeholder="e.g. Morning Run, Study Chapter 3, Meal Prep" required>
+                                    </div>
+                                    <div class="form-group task-points-group">
+                                        <label for="task-points">Points</label>
+                                        <input type="number" id="task-points" min="1" max="500" value="10" placeholder="10">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-description">Description (optional)</label>
+                                    <input type="text" id="task-description" placeholder="Any notes about this task...">
+                                </div>
+
+                                <!-- Day Selector -->
+                                <div class="form-group">
+                                    <label>Active Days <span style="color: var(--text-secondary); font-weight:400; font-size:12px;">(which days should this task appear?)</span></label>
+                                    <div class="day-selector-pills" id="task-day-selector">
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Monday" checked>
+                                            <span>Mon</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Tuesday" checked>
+                                            <span>Tue</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Wednesday" checked>
+                                            <span>Wed</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Thursday" checked>
+                                            <span>Thu</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Friday" checked>
+                                            <span>Fri</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Saturday" checked>
+                                            <span>Sat</span>
+                                        </label>
+                                        <label class="day-pill-chk">
+                                            <input type="checkbox" name="task-days" value="Sunday" checked>
+                                            <span>Sun</span>
+                                        </label>
+                                    </div>
+                                    <div class="day-selector-shortcuts">
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-all">All Week</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-weekdays">Weekdays</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-weekend">Weekend</button>
+                                        <button type="button" class="btn-shortcut btn-shortcut-rest" id="task-shortcut-sunday-rest">☕ Sunday Rest</button>
+                                        <button type="button" class="btn-shortcut" id="task-shortcut-clear">Clear</button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" id="add-task-btn">
+                                    <i data-lucide="plus"></i> Create Task
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Task List -->
+                        <div class="glass-card task-list-card">
+                            <div class="card-header-flex">
+                                <h3>Your Tasks</h3>
+                                <div class="task-filter-tabs">
+                                    <button class="filter-btn active" data-filter="all">All</button>
+                                    <button class="filter-btn" data-filter="today">Today</button>
+                                    <button class="filter-btn" data-filter="pending">Pending</button>
+                                    <button class="filter-btn" data-filter="completed">Completed</button>
+                                </div>
+                            </div>
+                            <div id="task-list-container" class="task-list-container">
+                                <div class="no-tasks">No tasks yet. Add your first task above!</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══ Tab: Spreadsheet Tracker ══ -->
+                <section id="tab-spreadsheet" class="tab-pane">
+                    <div class="spreadsheet-container glass-card" style="display:flex; flex-direction:column; height: 100%;">
+                        <div class="tracker-header">
+                            <div style="display:flex; align-items:center; gap: 15px; width: 200px;">
+                                <h2 class="month-title" id="month-title" style="color:var(--text-primary); width:auto; margin:0;">November</h2>
+                                <input type="month" id="calendar-picker" title="Pick a month" style="padding: 6px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); color: var(--text-primary); border-radius: 8px; font-family: var(--font-main); cursor: pointer; outline:none; height: 35px;">
+                            </div>
+                            <div class="month-stats">
+                                <div class="stat-box">
+                                    <div class="stat-lbl">Habits</div>
+                                    <div class="stat-val" id="total-habits-count">0</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-lbl">Completed</div>
+                                    <div class="stat-val" id="completed-habits-count">0</div>
+                                </div>
+                                <div class="stat-box progress-stat">
+                                    <div class="stat-lbl" style="text-align: right">Progress</div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="overall-progress-bar" style="width:0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spreadsheet-layout">
+                            <div class="grid-section">
+                                <div class="table-scroll-wrapper glass-card">
+                                    <table class="habit-table" id="habit-table">
+                                    </table>
+                                </div>
+                                <div class="manage-habits-section" style="margin-top: 20px;">
+                                    <div class="glass-card">
+                                        <h3 style="margin-bottom:15px;">Manage Habits</h3>
+                                        <div style="display:flex; gap:10px; margin-bottom: 20px;">
+                                            <input type="text" id="new-habit-input" placeholder="New habit name..." class="glass-card" style="flex:1; padding:10px 15px; border: 1px solid var(--card-border); background:rgba(0,0,0,0.2); color:white; border-radius:10px; outline:none;">
+                                            <button onclick="window.addNewHabit()" style="background:var(--primary); color:white; border:none; border-radius:10px; padding:0 20px; font-weight:bold; cursor:pointer;">Add</button>
+                                        </div>
+                                        <div id="habit-management-list" style="display:flex; flex-direction:column; gap:10px; max-height:400px; overflow-y:auto; padding-right:10px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <footer class="bottom-tabs">
+                            <div class="tabs-actions">
+                                <i data-lucide="plus" class="tab-action-icon"></i>
+                                <i data-lucide="menu" class="tab-action-icon"></i>
+                            </div>
+                            <div class="tabs-scroll" id="bottom-tabs-container">
+                            </div>
+                        </footer>
+                    </div>
+                </section>
+
+                <!-- ══ Tab: Analysis ══ -->
+                <section id="tab-analysis" class="tab-pane">
+                    <div style="display:flex; flex-direction:column; gap:24px;">
+                        <h2 style="color: var(--text-primary); font-size: 28px; font-weight:800; letter-spacing:-0.5px;">Performance Analysis</h2>
+
+                        <!-- KPI Cards Row -->
+                        <div class="metric-row">
+                            <div class="glass-card metric-box sleep">
+                                <div class="metric-icon"><i data-lucide="star"></i></div>
+                                <div class="metric-details">
+                                    <span class="metric-label">Total Points</span>
+                                    <h3 id="kpi-total-points">0 pts</h3>
+                                    <span class="metric-subtext">All-time XP earned</span>
+                                </div>
+                            </div>
+                            <div class="glass-card metric-box screen">
+                                <div class="metric-icon"><i data-lucide="percent"></i></div>
+                                <div class="metric-details">
+                                    <span class="metric-label">Completion Rate</span>
+                                    <h3 id="kpi-completion-rate">0%</h3>
+                                    <span class="metric-subtext">Target: above 80%</span>
+                                </div>
+                            </div>
+                            <div class="glass-card metric-box study">
+                                <div class="metric-icon"><i data-lucide="clock"></i></div>
+                                <div class="metric-details">
+                                    <span class="metric-label">Remaining Tasks</span>
+                                    <h3 id="kpi-remaining-tasks">0</h3>
+                                    <span class="metric-subtext">Tasks still pending</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Grid -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+                            <!-- Circular Progress Ring — Today -->
+                            <div class="glass-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+                                <h3 style="font-size:16px; font-weight:700; margin-bottom:16px; align-self:flex-start;">Today's Completion</h3>
+                                <div style="position:relative; width:150px; height:150px;">
+                                    <svg width="150" height="150" style="transform: rotate(-90deg);">
+                                        <circle cx="75" cy="75" r="65" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="none" />
+                                        <circle id="analysis-circle-progress" cx="75" cy="75" r="65" stroke="url(#circleGrad)" stroke-width="12" fill="none" stroke-dasharray="408" stroke-dashoffset="408" style="transition: stroke-dashoffset 1s ease; stroke-linecap:round;" />
+                                        <defs>
+                                            <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6366f1"/>
+                                                <stop offset="100%" stop-color="#a855f7"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+                                        <span id="analysis-circle-pct" style="font-size:26px; font-weight:800; color:white;">0%</span>
+                                        <span style="font-size:11px; color:var(--text-muted);">of today</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Doughnut — Points Distribution -->
+                            <div class="glass-card chart-section" style="height:auto; padding:24px;">
+                                <h3 style="font-size:16px; font-weight:700; margin-bottom:16px;">Points by Priority</h3>
+                                <div style="position:relative; height:180px;">
+                                    <canvas id="pointsDistributionChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Line Chart — 7-day Trend -->
+                            <div class="glass-card chart-section" style="height:auto; padding:24px; grid-column: 1 / -1;">
+                                <h3 style="font-size:16px; font-weight:700; margin-bottom:16px;">7-Day Points Trend</h3>
+                                <div style="position:relative; height:200px;">
+                                    <canvas id="pointsTrendChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Consistency Calendar -->
+                            <div class="analysis-card glass-card">
+                                <h3>Consistency Calendar</h3>
+                                <div id="mini-calendar-grid" class="calendar-grid"></div>
+                            </div>
+
+                            <!-- Top Tasks / Habit Breakdown -->
+                            <div class="analysis-card glass-card">
+                                <h3>Top Completed Tasks</h3>
+                                <div class="analysis-list" id="top-tasks-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Spotify Import Modal -->
+    <div id="spotify-import-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.6); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div class="glass-card" style="width: 400px; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 15px 35px rgba(0,0,0,0.5);">
+            <h3 style="margin-bottom: 20px; display: flex; align-items: center;"><i data-lucide="music" style="margin-right: 10px;"></i> Import Spotify Playlist</h3>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-secondary); font-size: 14px;">Playlist Name</label>
+                <input type="text" id="spotify-import-name" placeholder="e.g. Workout Mix" style="width: 100%; padding: 10px 15px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: white; border-radius: 8px; outline: none;">
+            </div>
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-secondary); font-size: 14px;">Spotify Link or Embed Code</label>
+                <input type="text" id="spotify-import-url" placeholder="Paste Spotify link here..." style="width: 100%; padding: 10px 15px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: white; border-radius: 8px; outline: none;">
+                <small style="color: var(--text-muted); font-size: 12px; display: block; margin-top: 5px;">You can paste a normal playlist link or the embed code.</small>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button id="spotify-import-cancel" style="padding: 8px 16px; border-radius: 8px; border: 1px solid var(--card-border); background: transparent; color: white; cursor: pointer;">Cancel</button>
+                <button id="spotify-import-save" style="padding: 8px 16px; border-radius: 8px; border: none; background: var(--primary); color: white; cursor: pointer; font-weight: bold;">Import Playlist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Button -->
+    <button id="ai-chat-btn" style="position: fixed; bottom: 24px; left: 24px; z-index: 10000; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); border: none; box-shadow: 0 4px 20px rgba(99,102,241,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; transition: transform 0.2s, box-shadow 0.2s;">
+        <i data-lucide="bot" style="width: 26px; height: 26px;"></i>
+    </button>
+
+    <!-- AI Chat Widget -->
+    <div id="ai-chat-widget" class="glass-card" style="display: none; position: fixed; bottom: 96px; left: 24px; z-index: 10000; width: 340px; height: 480px; flex-direction: column; padding: 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid rgba(99,102,241,0.3);">
+        <!-- Header (draggable) -->
+        <div id="ai-chat-header" style="padding: 14px 16px; background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(168,85,247,0.15)); display: flex; justify-content: space-between; align-items: center; cursor: grab; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <div style="display: flex; align-items: center; font-weight: 700; color: white; gap:10px;">
+                <i data-lucide="bot" style="width:18px;height:18px;color:var(--primary-light)"></i> Habit AI
+            </div>
+            <button id="ai-chat-close" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding:4px;">
+                <i data-lucide="x" style="width:16px;height:16px;"></i>
+            </button>
+        </div>
+        <!-- Messages Area -->
+        <div id="ai-chat-messages" style="flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 14px; background: rgba(0,0,0,0.5);">
+            <div style="background: rgba(99,102,241,0.2); padding: 12px 14px; border-radius: 14px 14px 14px 0; align-self: flex-start; max-width: 88%; color: white; border: 1px solid rgba(99,102,241,0.3); line-height:1.5;">
+                Hi! 👋 I'm your Habit AI. Say <strong>"motivate me"</strong> or ask about habits!
+            </div>
+        </div>
+        <!-- Input Area -->
+        <div style="padding: 12px 14px; background: rgba(0,0,0,0.7); border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 10px; align-items: center;">
+            <input type="text" id="ai-chat-input" placeholder="Ask me anything..." style="flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 9px 14px; color: white; outline: none; font-family: inherit; font-size:13px;">
+            <button id="ai-chat-send" style="background: linear-gradient(135deg,var(--primary),var(--secondary)); border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; flex-shrink: 0; box-shadow:0 4px 12px rgba(99,102,241,0.4);">
+                <i data-lucide="send" style="width: 16px; height: 16px; margin-left: -2px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Bottom Mobile Nav Bar -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+        <button class="mob-nav-btn active" data-tab="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Home</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="tasks">
+            <i data-lucide="check-square"></i>
+            <span>Tasks</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="spreadsheet">
+            <i data-lucide="table"></i>
+            <span>Tracker</span>
+        </button>
+        <button class="mob-nav-btn" data-tab="analysis">
+            <i data-lucide="bar-chart-2"></i>
+            <span>Analysis</span>
+        </button>
+        <button class="mob-nav-btn mob-logout" id="mob-logout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+        </button>
+    </nav>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- main javascript -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
