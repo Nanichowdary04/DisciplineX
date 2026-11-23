@@ -1,0 +1,10 @@
+# Local database (created automatically by app.py on first run)
+habits.db
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
