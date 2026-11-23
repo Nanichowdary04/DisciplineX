@@ -2,6 +2,9 @@
 habits.db
 *.db
 
+# Locally generated session key (set SECRET_KEY in production)
+.secret_key
+
 # Python
 __pycache__/
 *.pyc

@@ -1,12 +1,41 @@
 import os
+import secrets
 import sqlite3
+import time
 from flask import Flask, render_template, request, jsonify, redirect, url_for, session, flash
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta, date
 
 app = Flask(__name__)
-app.secret_key = 'auratracker_secret_key_2026'
+def _load_secret_key():
+    """Key that signs login sessions.
+
+    Set SECRET_KEY in the environment for any deployment. Without it, a random key is
+    created once and kept in a local, git-ignored .secret_key file, so sessions survive
+    restarts and every worker process uses the same key.
+    """
+    key = os.environ.get("SECRET_KEY", "").strip()
+    if key:
+        return key
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".secret_key")
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        for _ in range(50):  # another worker may still be writing it
+            with open(path, "r", encoding="utf-8") as f:
+                key = f.read().strip()
+            if key:
+                return key
+            time.sleep(0.05)
+        raise RuntimeError(".secret_key exists but is empty; delete it and restart")
+    key = secrets.token_hex(32)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(key)
+    return key
+
+
+app.secret_key = _load_secret_key()
 DB_NAME = "habits.db"
 
 login_manager = LoginManager()
