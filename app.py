@@ -514,6 +514,11 @@ def toggle_completion():
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    cursor.execute('SELECT 1 FROM tasks WHERE id = ? AND user_id = ?', (task_id, current_user.id))
+    if cursor.fetchone() is None:
+        conn.close()
+        return jsonify({'error': 'Task not found'}), 404
+
     if completed:
         cursor.execute(
             'INSERT INTO habit_completions (user_id, task_id, date, completed) VALUES (?,?,?,1) '

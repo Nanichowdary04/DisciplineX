@@ -6,7 +6,7 @@ import unittest
 import app as disciplinex
 
 
-class DeleteTaskTest(unittest.TestCase):
+class HabitOwnershipTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -34,6 +34,16 @@ class DeleteTaskTest(unittest.TestCase):
 
         self.assertEqual(owner.delete(f'/api/tasks/{task_id}').status_code, 200)
         self.assertEqual(history(), [])
+
+    def test_only_the_owner_can_check_off_a_habit(self):
+        owner, other = self.sign_up('owner'), self.sign_up('other')
+        body = {'task_id': owner.get('/api/tasks').json[0]['id'], 'date': '2026-12-25'}
+
+        blocked = other.post('/api/completions/toggle', json=body)
+        self.assertEqual(owner.post('/api/completions/toggle', json=body).status_code, 200)
+
+        self.assertEqual(len(owner.get('/api/completions?month=2026-12').json), 1)
+        self.assertEqual(blocked.status_code, 404)
 
 
 if __name__ == '__main__':
