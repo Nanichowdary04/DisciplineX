@@ -227,12 +227,12 @@ def get_tasks():
         default_habits = [
             "Wake up at 05:00 ⏰",
             "Gym 💪",
-            "Stop Watching Porn 💦",
+            "Drink More Water 💧",
             "Reading / Learning 📖",
             "Day Planning 📝",
             "Budget Tracking 💰",
             "Project Work 🎯",
-            "No Alcohol 🍾",
+            "Healthy Eating 🥗",
             "Social Media Detox 🌿",
             "Goal Journaling 📓",
             "Cold Shower 🚿"
@@ -374,10 +374,11 @@ def update_task(task_id):
 def delete_task(task_id):
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute('DELETE FROM habit_completions WHERE task_id = ?', (task_id,))
     cursor.execute('DELETE FROM tasks WHERE id = ? AND user_id = ?', (task_id, current_user.id))
-    conn.commit()
     affected = cursor.rowcount
+    if affected:
+        cursor.execute('DELETE FROM habit_completions WHERE task_id = ?', (task_id,))
+    conn.commit()
     conn.close()
     if affected == 0:
         return jsonify({'error': 'Task not found'}), 404
